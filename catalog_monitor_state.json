@@ -197,7 +197,6 @@
     "gelac-rouge-noir-collection-134",
     "glass-top-17-top-coat-semipermanente",
     "glass-top-18-top-coat-semipermanente",
-    "glass-top-21-top-coat-semipermanente",
     "glass-top-24-top-coat-semipermanente",
     "glass-top-28-top-coat-semipermanente",
     "glitter-gloss",
@@ -303,7 +302,6 @@
     "liquid-polygel-flake-7",
     "liquid-polygel-flake-8",
     "liquid-polygel-flake-9",
-    "liquid-polygel-super-lac-1-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-10-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-11-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-12-gel-costruttore-in-bottiglia",
@@ -311,7 +309,6 @@
     "liquid-polygel-super-lac-2-gel-costuttore-in-bottiglia",
     "liquid-polygel-super-lac-3-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-4-gel-costruttore-in-bottiglia",
-    "liquid-polygel-super-lac-5-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-6-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-7-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-8-gel-costruttore-in-bottiglia",
@@ -650,9 +647,6 @@
     "smalto-semipermanente-neon-cat-eye-3",
     "smalto-semipermanente-neon-cat-eye-6",
     "smalto-semipermanente-neon-cat-eye-8",
-    "smalto-semipermanente-pastel-cat-eye-2",
-    "smalto-semipermanente-pastel-cat-eye-3",
-    "smalto-semipermanente-pastel-cat-eye-4",
     "smalto-semipermanente-pastel-cat-eye-5",
     "smalto-semipermanente-super-lac-nude-185-semicoprente",
     "soft-acrigel-01-glitter-light-nude",
@@ -788,6 +782,7 @@
     "gelac-burgundy-collection-4",
     "gelac-burgundy-collection-5",
     "gelac-rouge-noir-collection-127",
+    "glass-top-21-top-coat-semipermanente",
     "glass-top-26-top-coat-semipermanente",
     "hd-polygel-6-acrigel-costruttore",
     "hd-polygel-8-acrigel-costruttore",
@@ -802,6 +797,8 @@
     "kit-spider-gel-set-di-5-gel-per-decorazioni",
     "kit-unicorn-10pz",
     "kit-unicorn-8pz",
+    "liquid-polygel-super-lac-1-gel-costruttore-in-bottiglia",
+    "liquid-polygel-super-lac-5-gel-costruttore-in-bottiglia",
     "luce-led-pieghevole-con-supporto-per-cellulare",
     "olio-cuticole-glitter-sweet-gummy",
     "pennello-liner-1",
@@ -899,13 +896,16 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-11-28T12:56:19.424523+00:00",
+  "last_checked": "2026-12-01T22:32:33.086096+00:00",
   "last_added": [],
   "last_removed": [
-    "gelac-burgundy-collection-4",
-    "spider-gel-black-gel-da-decorazione",
-    "tips-in-gel-forma-ballerina-lunga"
+    "glass-top-21-top-coat-semipermanente",
+    "liquid-polygel-super-lac-1-gel-costruttore-in-bottiglia",
+    "liquid-polygel-super-lac-5-gel-costruttore-in-bottiglia",
+    "smalto-semipermanente-pastel-cat-eye-2",
+    "smalto-semipermanente-pastel-cat-eye-3",
+    "smalto-semipermanente-pastel-cat-eye-4"
   ],
-  "last_version": 61,
+  "last_version": 62,
   "last_manual_restored": []
 }
