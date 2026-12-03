@@ -313,6 +313,7 @@
     "liquid-polygel-super-lac-7-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-8-gel-costruttore-in-bottiglia",
     "liquid-polygel-super-lac-9-gel-costruttore-in-bottiglia",
+    "luce-led-pieghevole-con-supporto-per-cellulare",
     "macro-per-cellulare",
     "manipolo-fresa",
     "mattoncino-buffer",
@@ -526,8 +527,6 @@
     "raspa-per-pedicure",
     "red-cat-eye-01",
     "red-cat-eye-02",
-    "red-cat-eye-03",
-    "red-cat-eye-04",
     "red-cat-eye-05",
     "red-cat-eye-06",
     "remover-smalto-semipermanente",
@@ -816,6 +815,8 @@
     "punta-flame-fascia-blu",
     "punta-goccia-blu",
     "punta-sottoscalino-fascia-blu",
+    "red-cat-eye-03",
+    "red-cat-eye-04",
     "red-cat-eye-06",
     "scrub-rigenerante",
     "silky-touch-bianco-latte-spray-idratante",
@@ -896,16 +897,12 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-01T22:32:33.086096+00:00",
+  "last_checked": "2026-12-03T03:42:37.598182+00:00",
   "last_added": [],
   "last_removed": [
-    "glass-top-21-top-coat-semipermanente",
-    "liquid-polygel-super-lac-1-gel-costruttore-in-bottiglia",
-    "liquid-polygel-super-lac-5-gel-costruttore-in-bottiglia",
-    "smalto-semipermanente-pastel-cat-eye-2",
-    "smalto-semipermanente-pastel-cat-eye-3",
-    "smalto-semipermanente-pastel-cat-eye-4"
+    "red-cat-eye-03",
+    "red-cat-eye-04"
   ],
-  "last_version": 62,
+  "last_version": 63,
   "last_manual_restored": []
 }

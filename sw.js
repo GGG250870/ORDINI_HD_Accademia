@@ -1,5 +1,5 @@
-const CACHE_NAME='ordini-hd-accademia-v62';
-const FILES=['./index.html','./style.css?v=62','./v4.css?v=62','./app.js?v=62','./catalog_patch.js?v=62','./danea_patch.js?v=62','./HDNails_Catalogo_Facebook_Commerce.csv?v=62','./app.webmanifest?v=62','./apri.html?v=62','./icon.svg'];
+const CACHE_NAME='ordini-hd-accademia-v63';
+const FILES=['./index.html','./style.css?v=63','./v4.css?v=63','./app.js?v=63','./catalog_patch.js?v=63','./danea_patch.js?v=63','./HDNails_Catalogo_Facebook_Commerce.csv?v=63','./app.webmanifest?v=63','./apri.html?v=63','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>Promise.allSettled(FILES.map(file=>c.add(file)))).catch(()=>null));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ordini-hd-accademia-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
