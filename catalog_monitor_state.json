@@ -133,7 +133,6 @@
     "dual-form-muretto-short",
     "dual-form-muretto-square",
     "dual-form-muretto-square-step",
-    "dual-form-stiletto",
     "dual-form-triangle-almond",
     "easy-cover-01-gel-costruttore",
     "easy-cover-02-gel-costruttore",
@@ -184,7 +183,6 @@
     "gelac-butter-me-up-collection-3",
     "gelac-butter-me-up-collection-4",
     "gelac-butter-me-up-collection-5",
-    "gelac-color-09",
     "gelac-flexy-base-hema-free",
     "gelac-milk-top-top-coat",
     "gelac-rouge-noir-collection-127",
@@ -489,7 +487,6 @@
     "primer-acido-cheratina",
     "punta-cono-2-in-1-fascia-blu",
     "punta-cono-2-in-1-fascia-verde",
-    "punta-cono-a-punta",
     "punta-cono-blu-2mm",
     "punta-cono-blu-3mm",
     "punta-cono-cilindro-3-5mm",
@@ -516,7 +513,6 @@
     "punta-mandrino-piccolo",
     "punta-mini-flame-fascia-blu",
     "punta-mini-flame-fascia-verde",
-    "punta-raptor-blu-double-verso",
     "punta-raptor-mini-rossa",
     "punta-raptor-verde-double-verso",
     "punta-rimozione-sotto-cuticola",
@@ -771,6 +767,7 @@
     "cover-up-base-builder",
     "dual-form-12-forme",
     "dual-form-12-forme-pro",
+    "dual-form-stiletto",
     "easy-cover-22-gel-costruttore",
     "easy-cover-24-gel-costruttore-autolivellante-limited-edition",
     "easy-cover-25-gel-costruttore-autolivellante-limited-edition",
@@ -780,6 +777,7 @@
     "gelac-burgundy-collection-1",
     "gelac-burgundy-collection-4",
     "gelac-burgundy-collection-5",
+    "gelac-color-09",
     "gelac-rouge-noir-collection-127",
     "glass-top-21-top-coat-semipermanente",
     "glass-top-26-top-coat-semipermanente",
@@ -811,9 +809,11 @@
     "porta-pennelli-hdnails",
     "punta-carbide-cono",
     "punta-carbide-new",
+    "punta-cono-a-punta",
     "punta-fiamma-big-blu",
     "punta-flame-fascia-blu",
     "punta-goccia-blu",
+    "punta-raptor-blu-double-verso",
     "punta-sottoscalino-fascia-blu",
     "red-cat-eye-03",
     "red-cat-eye-04",
@@ -897,12 +897,14 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-03T03:42:37.598182+00:00",
+  "last_checked": "2026-12-04T05:11:57.406081+00:00",
   "last_added": [],
   "last_removed": [
-    "red-cat-eye-03",
-    "red-cat-eye-04"
+    "dual-form-stiletto",
+    "gelac-color-09",
+    "punta-cono-a-punta",
+    "punta-raptor-blu-double-verso"
   ],
-  "last_version": 63,
+  "last_version": 64,
   "last_manual_restored": []
 }
