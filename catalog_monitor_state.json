@@ -218,7 +218,6 @@
     "jelly-cover-8",
     "jelly-cover-9",
     "jelly-glitter-pink-gel-costruttore",
-    "jelly-soft-4-gel-costruttore",
     "jelly-soft-perfect-nude",
     "jelly-ultra-glass",
     "jelly-white-perfect-french-gel-costruttore",
@@ -498,6 +497,7 @@
     "punta-da-rifinitura",
     "punta-definizione-muretto-carbide",
     "punta-diamantata-sfera-5mm",
+    "punta-fiamma-big-blu",
     "punta-fiamma-big-red",
     "punta-fiamma-blu-1-5mm",
     "punta-fiamma-blu-1-mm",
@@ -508,11 +508,13 @@
     "punta-flame-fascia-nera",
     "punta-flame-fascia-verde",
     "punta-fresa-mandrino",
+    "punta-goccia-blu",
     "punta-goccia-diamantata",
     "punta-goccia-mini",
     "punta-mandrino-piccolo",
     "punta-mini-flame-fascia-blu",
     "punta-mini-flame-fascia-verde",
+    "punta-raptor-blu-double-verso",
     "punta-raptor-mini-rossa",
     "punta-raptor-verde-double-verso",
     "punta-rimozione-sotto-cuticola",
@@ -520,6 +522,7 @@
     "punta-sfera-rossa-3mm",
     "punta-sotto-scalino-big-fascia-blu",
     "punta-sotto-scalino-big-fascia-verde",
+    "punta-sottoscalino-fascia-blu",
     "raspa-per-pedicure",
     "red-cat-eye-01",
     "red-cat-eye-02",
@@ -897,14 +900,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-04T05:11:57.406081+00:00",
+  "last_checked": "2026-12-05T13:16:47.842075+00:00",
   "last_added": [],
   "last_removed": [
-    "dual-form-stiletto",
-    "gelac-color-09",
-    "punta-cono-a-punta",
-    "punta-raptor-blu-double-verso"
+    "jelly-soft-4-gel-costruttore"
   ],
-  "last_version": 64,
+  "last_version": 65,
   "last_manual_restored": []
 }
