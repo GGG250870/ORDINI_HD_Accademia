@@ -6,13 +6,14 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1a1a1a">
+<meta name="theme-color" content="#252722">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="app.webmanifest?v=65">
-<link rel="stylesheet" href="style.css?v=65">
-<link rel="stylesheet" href="v4.css?v=65">
-<title>ORDINI_HD_ACCADEMIA</title>
+<link rel="manifest" href="manifest.json?v=67">
+<link rel="stylesheet" href="style.css?v=67">
+<link rel="stylesheet" href="v4.css?v=67">
+<link rel="stylesheet" href="restyle.css?v=67">
+<title>Ordini HD · Accademia Savona</title>
 <style>
 #updateNotice{display:none;position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:9999;background:linear-gradient(135deg,#e4007f,#b40065);color:#fff;border-radius:16px;padding:11px 12px;box-shadow:0 8px 26px #0004;align-items:center;gap:10px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif}
 #updateNotice.on{display:flex}#updateNotice .uText{flex:1;min-width:0}#updateNotice .uTitle{font-size:14px;font-weight:900;line-height:1.15}#updateNotice .uSub{font-size:11px;opacity:.92;margin-top:2px}#updateNow{border:0;background:#fff;color:#b40065;border-radius:12px;min-height:42px;padding:0 13px;font-weight:900;font-size:12px;white-space:nowrap}
@@ -23,28 +24,29 @@
 </head>
 <body>
 <div id="updateNotice" role="status" aria-live="polite"><div class="uText"><div class="uTitle">Aggiornamento disponibile NOVITÀ</div><div class="uSub">L'app si sta aggiornando automaticamente.</div></div><button id="updateNow" type="button">Aggiorna</button></div>
-<div id="newsBackdrop" role="dialog" aria-modal="true" aria-labelledby="newsTitle"><div id="newsPopup"><div id="newsHead"><b id="newsTitle">Novita a catalogo</b><span>Il catalogo è stato aggiornato.</span><button id="newsDismiss" type="button" aria-label="Chiudi novità">×</button></div><div id="newsBody"><p>Ci sono novita aggiornate a catalogo.</p><div id="newsList" class="newsList"></div><button id="newsClose" type="button">Ho capito</button></div></div></div>
+<div id="newsBackdrop" role="dialog" aria-modal="true" aria-labelledby="newsTitle"><div id="newsPopup"><div id="newsHead"><b id="newsTitle">Catalogo aggiornato</b><span>Il catalogo è stato aggiornato.</span><button id="newsDismiss" type="button" aria-label="Chiudi novità">×</button></div><div id="newsBody"><p>Scopri la selezione HDNails con i prezzi aggiornati.</p><div id="newsList" class="newsList"></div><button id="newsClose" type="button">Ho capito</button></div></div></div>
 <header class="topbar">
-  <div class="brand"><b>ORDINI_HD_ACCADEMIA</b><span id="hello">Accademia Savona</span></div>
+  <a class="brand" href="./" aria-label="Ordini HD Accademia, pagina iniziale"><span class="brandMark" aria-hidden="true">HD<span>ACCADEMIA</span></span><span class="brandText"><b>Ordini Accademia</b><span id="hello">Savona · HDNails</span></span></a>
   <button id="profileBtn" class="cartBtn secondaryMini" type="button">Cliente</button>
   <button id="cartBtn" class="cartBtn" type="button">Carrello <span id="cc">0</span></button>
 </header>
 <section class="hero" id="hero">
-  <div><div class="eyebrow">Catalogo ordini</div><h1 id="welcome">Benvenuta nell'Accademia di Savona</h1><p>Ordina prodotti HDNails con foto, descrizioni complete e carrello interno dell'Accademia.</p></div>
-  <div class="quickGrid"><button id="newOrder" type="button">🛍️<b>Nuovo ordine</b><span>Apri catalogo</span></button><button id="reorder" type="button">🔁<b>Riordina ultimo</b><span>Carica ultimo carrello</span></button><button id="favBtn" type="button">⭐<b>Preferiti</b><span>I prodotti salvati</span></button><button id="newsBtn" type="button">🆕<b>Novità</b><span>Ultimi prodotti</span></button></div>
+  <div class="heroCopy"><div class="eyebrow">HDNails · Accademia Savona</div><h1 id="welcome">La tua prossima creazione inizia qui.</h1><p>Il mondo HDNails, a portata di mano. Scegli i tuoi essenziali e prepara il tuo ordine in Accademia.</p><div class="heroPerks"><span>Bonus <b>10%</b> in prodotto</span><span>Ordini diretti in Accademia</span></div></div>
+  <div class="quickGrid" aria-label="Accesso rapido"><button id="newOrder" type="button"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z M8 8V6a4 4 0 0 1 8 0v2"/></svg></span><b>Nuovo ordine</b><span>Apri catalogo</span></button><button id="reorder" type="button"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5 M4 17v-5h5 M19 11a7 7 0 0 0-12-5L4 9 M5 13a7 7 0 0 0 12 5l3-3"/></svg></span><b>Riordina ultimo</b><span>Carica ultimo carrello</span></button><button id="favBtn" type="button"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span><b>Preferiti</b><span>I prodotti salvati</span></button><button id="newsBtn" type="button"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span><b>Novità</b><span>Ultimi prodotti</span></button></div>
 </section>
-<section class="searchbar"><input id="search" type="search" placeholder="Cerca prodotto o categoria"><button id="clear" type="button">×</button></section>
-<nav id="chips" class="chips"></nav>
-<main><div id="status" class="status">Caricamento catalogo...</div><section id="grid" class="grid"></section><button id="more" class="more" type="button">Carica altri</button></main>
+<section class="searchbar"><input id="search" type="search" placeholder="Cerca prodotti, colori, codici…" aria-label="Cerca nel catalogo"><button id="clear" type="button" aria-label="Cancella ricerca">×</button></section>
+<div class="catalogHeading"><div><span class="eyebrow">Selezione professionale</span><h2>Esplora il catalogo</h2></div><p id="catalogUpdated" role="status">Catalogo HDNails</p></div>
+<nav id="chips" class="chips" aria-label="Categorie prodotti"></nav>
+<main><div id="status" class="status" role="status">Caricamento catalogo...</div><section id="grid" class="grid" aria-label="Prodotti"></section><button id="more" class="more" type="button">Carica altri</button></main>
 <footer id="bottom" class="bottom"><div><b id="bt">€0,00</b><br><span id="bi">0 articoli</span></div><button id="bottomOpen" type="button">Vedi ordine</button></footer>
 <div id="overlay" class="overlay"></div>
-<aside id="detail" class="sheet"><div class="head"><h2>Dettaglio prodotto</h2><button id="closeD">×</button></div><div class="sheetBody"><div id="dImg" class="detailBox"></div><h2 id="dTitle"></h2><div id="dCat" class="cat"></div><div id="dPrice" class="price"></div><div id="dAvail" class="avail"></div><button id="favDetail" class="full softBtn" type="button">⭐ Aggiungi ai preferiti</button><h3>Descrizione</h3><div id="dDesc" class="desc"></div><div id="specWrap"><h3>Specifiche</h3><div id="dSpec" class="desc"></div></div><a id="dOfficial" href="#" target="_blank" rel="noopener noreferrer" hidden>Scheda ufficiale HDNails</a><button id="addD" class="primary full">Aggiungi al carrello</button></div></aside>
-<aside id="cart" class="sheet"><div class="head"><h2>Il tuo ordine</h2><button id="closeC">×</button></div><div id="cartItems" class="sheetBody"></div><div class="sheetBody"><div id="totals" class="totals"></div><input id="cust" class="field" placeholder="Ragione sociale o dati spedizione *"><textarea id="note" class="field" placeholder="Note ordine"></textarea><button id="wa" class="primary full">Invia WhatsApp</button><button id="mail" class="primary full">Apri email</button><button id="mailEml" class="full softBtn" type="button">Scarica email con allegato Danea</button><button id="downloadCsv" class="full softBtn" type="button">Scarica CSV Danea</button><button id="print" class="primary full">Stampa / PDF</button><button id="clearCart" class="full">Svuota carrello</button></div></aside>
-<aside id="profile" class="sheet"><div class="head"><h2>Scheda cliente</h2><button id="closeP">×</button></div><div class="sheetBody"><p class="mutedText">Compilala una volta: l'app userà questi dati per WhatsApp, email e PDF.</p><input id="cl_nome" class="field" placeholder="Ragione sociale / Nome e Cognome"><input id="cl_piva" class="field" placeholder="Partita IVA / Codice fiscale"><input id="cl_indirizzo" class="field" placeholder="Indirizzo"><input id="cl_cap" class="field" placeholder="CAP"><input id="cl_citta" class="field" placeholder="Città"><input id="cl_prov" class="field" placeholder="Provincia"><input id="cl_tel" class="field" placeholder="Telefono"><input id="cl_email" class="field" placeholder="Email"><button id="saveProfile" class="primary full">Salva dati cliente</button><button id="clearProfile" class="full">Cancella dati cliente</button></div></aside>
+<aside id="detail" class="sheet"><div class="head"><h2>Dettaglio prodotto</h2><button id="closeD" aria-label="Chiudi dettaglio prodotto">×</button></div><div class="sheetBody"><div id="dImg" class="detailBox"></div><h2 id="dTitle"></h2><div id="dCat" class="cat"></div><div id="dPrice" class="price"></div><div id="dAvail" class="avail"></div><button id="favDetail" class="full softBtn" type="button">⭐ Aggiungi ai preferiti</button><h3>Descrizione</h3><div id="dDesc" class="desc"></div><div id="specWrap"><h3>Specifiche</h3><div id="dSpec" class="desc"></div></div><a id="dOfficial" href="#" target="_blank" rel="noopener noreferrer" hidden>Scheda ufficiale HDNails</a><button id="addD" class="primary full">Aggiungi al carrello</button></div></aside>
+<aside id="cart" class="sheet"><div class="head"><h2>Il tuo ordine</h2><button id="closeC" aria-label="Chiudi carrello">×</button></div><div id="cartItems" class="sheetBody"></div><div class="sheetBody"><div id="totals" class="totals"></div><input id="cust" class="field" aria-label="Ragione sociale o dati spedizione (obbligatori)" placeholder="Ragione sociale o dati spedizione *"><textarea id="note" class="field" aria-label="Note ordine" placeholder="Note ordine"></textarea><button id="wa" class="primary full">Invia WhatsApp</button><button id="mail" class="primary full">Apri email</button><button id="mailEml" class="full softBtn" type="button">Scarica email con allegato Danea</button><button id="downloadCsv" class="full softBtn" type="button">Scarica CSV Danea</button><button id="print" class="primary full">Stampa / PDF</button><button id="clearCart" class="full">Svuota carrello</button></div></aside>
+<aside id="profile" class="sheet"><div class="head"><h2>Scheda cliente</h2><button id="closeP" aria-label="Chiudi scheda cliente">×</button></div><div class="sheetBody"><p class="mutedText">Compilala una volta: l'app userà questi dati per WhatsApp, email e PDF.</p><input id="cl_nome" class="field" aria-label="Ragione sociale / Nome e Cognome" placeholder="Ragione sociale / Nome e Cognome"><input id="cl_piva" class="field" aria-label="Partita IVA / Codice fiscale" placeholder="Partita IVA / Codice fiscale"><input id="cl_indirizzo" class="field" aria-label="Indirizzo" placeholder="Indirizzo"><input id="cl_cap" class="field" aria-label="CAP" placeholder="CAP"><input id="cl_citta" class="field" aria-label="Città" placeholder="Città"><input id="cl_prov" class="field" aria-label="Provincia" placeholder="Provincia"><input id="cl_tel" class="field" aria-label="Telefono" placeholder="Telefono"><input id="cl_email" class="field" aria-label="Email" placeholder="Email"><button id="saveProfile" class="primary full">Salva dati cliente</button><button id="clearProfile" class="full">Cancella dati cliente</button></div></aside>
 <section id="printArea" class="printArea"></section>
 <script>
 (function(){
-  const APP_VERSION='65';
+  const APP_VERSION='67';
   const updateKey='hd_app_version';
   const reloadKey='hd_auto_reload_'+APP_VERSION;
   const newsKey='hd_news_seen_'+APP_VERSION;
@@ -112,8 +114,8 @@
   autoUpdate();
 })();
 </script>
-<script src="app.js?v=65"></script>
-<script src="catalog_patch.js?v=65"></script>
-<script src="danea_patch.js?v=65"></script>
+<script src="app.js?v=67"></script>
+<script src="catalog_patch.js?v=67"></script>
+<script src="danea_patch.js?v=67"></script>
 </body>
 </html>
