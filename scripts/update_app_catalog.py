@@ -1,288 +1,87 @@
 #!/usr/bin/env python3
-import csv
+"""Pubblica ogni variazione verificata di catalogo, prezzi o disponibilità."""
+import hashlib
 import json
+import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_JSON = ROOT / 'prodotti.json'
-APP_CSV = ROOT / 'HDNails_Catalogo_Facebook_Commerce.csv'
-PATCH = ROOT / 'catalog_patch.js'
-INDEX = ROOT / 'index.html'
-SW = ROOT / 'sw.js'
-NOJEKYLL = ROOT / '.nojekyll'
-STATE = ROOT / 'catalog_monitor_state.json'
-MAX_NEWS = 6
 
-MANUAL_PRODUCTS = [
-    {
-        'id': 'HDN-0966',
-        'sku': 'HDN-0966',
-        'nome': 'HEXA Lampada Unghie',
-        'categoria': 'Attrezzature',
-        'descrizione': 'HEXA Smart Lamp: lampada UV/LED professionale 71+7 LED con sensore a infrarossi, 4 timer e modalita low heat. Polimerizzazione perfetta anche sui pollici.',
-        'specifiche': '80 W, 71 + 7 LED dedicati al pollice, 4 timer, modalita low heat',
-        'disponibilita': 'Disponibile',
-        'prezzo': 79.0,
-        'prezzo_str': '79,00 EUR',
-        'immagine': 'https://www.hdnails.it/media/catalog/product/cache/37a89782ee5d75b828ffe183f5318d59/h/e/hexa1.png',
-        'link': 'https://www.hdnails.it/hexa-lampada-uv-led-unghie',
-        'brand': 'HDNails',
-    },
-    {
-        'id': 'HDN-TEDDY-BEAR-8',
-        'sku': 'Smalto Semipermanente Gelac Teddy Bear 8',
-        'nome': 'Smalto Semipermanente Gelac Teddy Bear 8',
-        'categoria': 'Smalti Semipermanenti',
-        'descrizione': 'Teddy Bear n.8 della Teddy Bear Collection, gel color nei toni del marrone, ultra pigmentato e coprente.',
-        'specifiche': '10 ml, tenuta fino a 4 settimane',
-        'disponibilita': 'Disponibile',
-        'prezzo': 12.2,
-        'prezzo_str': '12,20 EUR',
-        'immagine': '',
-        'link': 'https://www.hdnails.it/smalto-semipermanente-gelac-teddy-bear-8',
-        'brand': 'HDNails',
-    },
-]
-
-
-def norm(value):
-    return re.sub(r'\s+', ' ', str(value or '')).strip().casefold()
-
-
-def key(value):
-    value = norm(value)
-    value = re.sub(r'https?://(www\.)?hdnails\.it/?', '', value)
-    value = re.sub(r'[^a-z0-9]+', '-', value)
-    return value.strip('-')
-
-
-def product_key(product):
-    return key(product.get('link') or product.get('url') or product.get('nome'))
-
-
-def euro(value):
-    try:
-        number = float(value or 0)
-    except Exception:
-        number = 0
-    return f'{number:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.') + ' EUR'
-
-
-def category(title, description):
-    text = norm(f'{title} {description}')
-    rules = [
-        ('kit', 'Kit'),
-        ('builder|costrutt|ricostruzione|monofas|monofase|cover', 'Gel da Ricostruzione'),
-        ('base gel|rubber base|fiber base|\\bbase\\b', 'Base Gel'),
-        ('semipermanent|gelac|smalto|color gel|colore|colors', 'Smalti Semipermanenti'),
-        ('acrygel|polygel|poly gel', 'Acrygel'),
-        ('top|gloss|lucid|sigillant', 'Lucidi Top Gloss'),
-        ('primer|cleaner|remover|prep|liquid|liquido', 'Preparatori & Liquidi'),
-        ('glitter|nail art|decor|strass|foil|pigment|cromo', 'Nail Art & Decorazioni'),
-        ('dual form|\\btip\\b|cartin', 'Dual Form & Tip'),
-        ('lima|lime|buffer', 'Lime & Buffer'),
-        ('pennell', 'Pennelli'),
-        ('lampada|fresa|attrezz', 'Attrezzature'),
-        ('pedicure|mani|mano|piede|cuticol', 'Trattamento Mani'),
-    ]
-    for pattern, label in rules:
-        if re.search(pattern, text):
-            return label
-    return 'Altri prodotti'
-
-
-def normal_product(item):
-    name = item.get('nome') or item.get('name') or ''
+def product_key(item):
     url = item.get('url') or item.get('link') or ''
-    if not name or not url:
-        return None
-    price = float(item.get('prezzo') or 0)
-    description = item.get('descrizione') or name
-    stable = item.get('sku') or item.get('id') or key(url)[:16]
-    return {
-        'id': str(item.get('id') or stable),
-        'sku': str(stable),
-        'nome': name,
-        'categoria': item.get('categoria') or category(name, description),
-        'descrizione': description,
-        'specifiche': item.get('specifiche') or '',
-        'disponibilita': item.get('disponibilita') or 'Disponibile',
-        'prezzo': price,
-        'prezzo_str': item.get('prezzo_str') or euro(price),
-        'immagine': item.get('immagine') or '',
-        'link': url,
-        'brand': item.get('brand') or 'HDNails',
-    }
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r'https?://(www\.)?hdnails\.it/?', '', url.lower())).strip('-')
 
-
-def load_site_products():
-    data = json.loads(SITE_JSON.read_text(encoding='utf-8'))
-    products = [p for p in (normal_product(item) for item in data) if p]
-    by_key = {product_key(product): product for product in products}
-    for product in MANUAL_PRODUCTS:
-        by_key[product_key(product)] = product
-    return list(by_key.values())
-
-
-def load_csv_keys():
+def validate(products):
+    if not isinstance(products, list) or len(products) < 50:
+        raise ValueError('Catalogo incompleto: aggiornamento bloccato')
     keys = set()
-    if not APP_CSV.exists():
-        return keys
-    with APP_CSV.open(encoding='utf-8-sig', newline='') as handle:
-        for row in csv.DictReader(handle):
-            keys.add(key(row.get('link') or row.get('url') or ''))
-            keys.add(key(row.get('title') or row.get('nome') or ''))
-    return {item for item in keys if item}
-
-
-def load_patch_keys():
-    if not PATCH.exists():
-        return set()
-    text = PATCH.read_text(encoding='utf-8')
-    links = re.findall(r"link:(?:'|\")([^'\"]+)(?:'|\")", text)
-    names = re.findall(r"nome:(?:'|\")([^'\"]+)(?:'|\")", text)
-    return {key(item) for item in [*links, *names] if key(item)}
-
-
-def load_state():
-    if STATE.exists():
-        return json.loads(STATE.read_text(encoding='utf-8'))
-    return {'known_keys': [], 'extra_keys': [], 'removed_keys': [], 'last_news': []}
-
+    ids = set()
+    for item in products:
+        key = product_key(item)
+        price = item.get('prezzo')
+        if (not key or not item.get('nome') or not item.get('id') or
+            not re.match(r'^https://(www\.)?hdnails\.it/', item.get('url') or item.get('link') or '') or
+            not isinstance(price, (int, float)) or not math.isfinite(price) or price <= 0 or
+            key in keys or item['id'] in ids):
+            raise ValueError('Prodotto non valido o duplicato: ' + str(item.get('nome')))
+        keys.add(key)
+        ids.add(item['id'])
+    return keys
 
 def current_version():
-    text = INDEX.read_text(encoding='utf-8') if INDEX.exists() else ''
-    match = re.search(r"APP_VERSION='(\d+)'", text)
-    return int(match.group(1)) if match else 1
-
-
-def js_string(value):
-    return json.dumps(str(value or ''), ensure_ascii=False)
-
-
-def js_product(product):
-    fields = ['id', 'sku', 'nome', 'categoria', 'descrizione', 'specifiche', 'disponibilita', 'prezzo', 'prezzo_str', 'immagine', 'link', 'brand']
-    parts = []
-    for field in fields:
-        value = product.get(field, '')
-        if field == 'prezzo':
-            parts.append(f'{field}:{float(value or 0):g}')
-        else:
-            parts.append(f'{field}:{js_string(value)}')
-    return '{' + ','.join(parts) + '}'
-
-
-def render_patch(version, extras, news, removed):
-    # Aggiorna i dati generati mantenendo il codice di caricamento dell'app.
-    source = PATCH.read_text(encoding='utf-8')
-    source, count = re.subn(
-        r"^const CATALOG_PATCH_VERSION='\d+';$",
-        f"const CATALOG_PATCH_VERSION='{version}';",
-        source,
-        flags=re.MULTILINE,
-    )
-    if count != 1:
-        raise ValueError('Versione del catalogo non trovata')
-    definitions = {
-        'cpExtraProducts': '[...cpVerifiedNovelties(), ' + ','.join(js_product(p) for p in extras) + ']',
-        'cpNewsProducts': '[...cpVerifiedNovelties(), ' + ','.join(js_product(p) for p in news) + ']',
-        'cpRemovedProducts': json.dumps(sorted(removed), ensure_ascii=False),
-    }
-    for name, value in definitions.items():
-        source, count = re.subn(
-            r'^function ' + name + r'\(\)\{return .*\}$',
-            lambda _: f'function {name}(){{return {value}}}',
-            source,
-            flags=re.MULTILINE,
-        )
-        if count != 1:
-            raise ValueError(f'Definizione catalogo non trovata: {name}')
-    return source
-
+    return int(re.search(r"APP_VERSION='(\d+)'", (ROOT/'index.html').read_text()).group(1))
 
 def bump_files(version):
-    index = INDEX.read_text(encoding='utf-8')
-    index = re.sub(r"APP_VERSION='\d+'", f"APP_VERSION='{version}'", index)
-    index = re.sub(r'v=\d+', f'v={version}', index)
-    INDEX.write_text(index, encoding='utf-8')
-
-    worker = SW.read_text(encoding='utf-8')
-    worker = re.sub(r'ordini-hd-accademia-v\d+', f'ordini-hd-accademia-v{version}', worker)
-    worker = re.sub(r'v=\d+', f'v={version}', worker)
-    SW.write_text(worker, encoding='utf-8')
-
-    NOJEKYLL.write_text(f'# Rebuild Pages {datetime.now(timezone.utc).date()} v{version}\n', encoding='utf-8')
-
+    for filename in ('index.html', 'sw.js', 'catalog_patch.js'):
+        path = ROOT/filename
+        text = path.read_text(encoding='utf-8')
+        text = re.sub(r"(APP_VERSION|CATALOG_PATCH_VERSION)='\d+'", lambda m: m[1]+"='"+str(version)+"'", text)
+        text = re.sub(r'ordini-hd-accademia-v\d+', f'ordini-hd-accademia-v{version}', text)
+        text = re.sub(r'v=\d+', f'v={version}', text)
+        path.write_text(text, encoding='utf-8')
+    (ROOT/'.nojekyll').write_text(f'# Rebuild Pages v{version}\n', encoding='utf-8')
 
 def main():
-    site_products = load_site_products()
-    if len(site_products) < 50:
-        raise SystemExit('Catalogo sito troppo piccolo, blocco aggiornamento')
-
-    site_by_key = {product_key(product): product for product in site_products if product_key(product)}
-    csv_keys = load_csv_keys()
-    patch_keys = load_patch_keys()
-    app_keys = csv_keys | patch_keys
-    manual_keys = {product_key(product) for product in MANUAL_PRODUCTS}
-    state = load_state()
-    known = set(state.get('known_keys') or [])
-
-    if not known:
-        extra_keys = sorted((patch_keys | manual_keys) & set(site_by_key) - csv_keys)
-        state.update({
-            'known_keys': sorted(site_by_key),
-            'extra_keys': extra_keys,
-            'removed_keys': [],
-            'last_news': [site_by_key[item] for item in extra_keys[:MAX_NEWS]],
-            'last_checked': datetime.now(timezone.utc).isoformat(),
-        })
-        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        print('Stato inizializzato, nessuna pubblicazione app.')
-        return
-
-    new_keys = sorted(item for item in site_by_key if item not in known and item not in app_keys)
-    removed_keys = sorted(item for item in known if item not in site_by_key and item not in manual_keys)
-    missing_manual = sorted(item for item in manual_keys if item not in patch_keys and item not in csv_keys)
-
-    if not new_keys and not removed_keys and not missing_manual:
-        print('Nessuna novita catalogo.')
-        return
-
-    extra_keys = set(state.get('extra_keys') or []) | {item for item in patch_keys if item in site_by_key and item not in csv_keys} | set(new_keys) | manual_keys
-    removed_state = set(state.get('removed_keys') or []) | {item for item in removed_keys if item in app_keys}
-    removed_state -= manual_keys
-    extra_keys = {item for item in extra_keys if item in site_by_key and item not in removed_state and item not in csv_keys}
-
-    extras = [site_by_key[item] for item in sorted(extra_keys)]
-    news_keys = new_keys[:MAX_NEWS] or missing_manual[:MAX_NEWS]
-    news = [site_by_key[item] for item in news_keys]
-    if not news:
-        news = [item for item in state.get('last_news', []) if product_key(item) in site_by_key][:MAX_NEWS]
-    if not news:
-        news = [site_by_key[item] for item in sorted(manual_keys) if item in site_by_key][:MAX_NEWS]
-    version = current_version() + 1
-
-    PATCH.write_text(render_patch(version, extras, news, removed_state), encoding='utf-8')
-    bump_files(version)
-    state.update({
-        'known_keys': sorted(site_by_key),
-        'extra_keys': sorted(extra_keys),
-        'removed_keys': sorted(removed_state),
-        'last_news': news,
-        'last_added': new_keys,
-        'last_removed': removed_keys,
-        'last_manual_restored': missing_manual,
-        'last_checked': datetime.now(timezone.utc).isoformat(),
-        'last_version': version,
-    })
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('Novita aggiunte:', len(new_keys))
-    print('Prodotti rimossi/non trovati:', len(removed_keys))
-    print('Manuali ripristinati:', len(missing_manual))
-    print('Versione app:', version)
-
+    products = json.loads((ROOT/'prodotti.json').read_text(encoding='utf-8'))
+    keys = validate(products)
+    path = ROOT/'catalog_monitor_state.json'
+    state = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    previous_keys = set(state.get('known_keys', []))
+    if previous_keys and len(keys) < len(previous_keys) * .85:
+        raise ValueError('Riduzione catalogo oltre il 15%: verifica richiesta')
+    canonical = json.dumps(sorted(products, key=product_key), sort_keys=True, ensure_ascii=False)
+    digest = hashlib.sha256(canonical.encode()).hexdigest()
+    changed = digest != state.get('catalog_digest')
+    version = current_version() + int(changed)
+    now = datetime.now(timezone.utc).isoformat()
+    prices = {product_key(p): p['prezzo'] for p in products}
+    old_prices = state.get('prices', {})
+    price_changes = [k for k in prices if k in old_prices and prices[k] != old_prices[k]]
+    added = sorted(keys - previous_keys) if previous_keys else []
+    removed = sorted(previous_keys - keys)
+    if changed:
+        bump_files(version)
+    state.update(known_keys=sorted(keys), catalog_digest=digest, prices=prices,
+                 last_checked=now, last_version=version, last_added=added,
+                 last_removed=removed, last_price_changes=price_changes)
+    path.write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    news_keys=added or state.get('news_keys', [])
+    news_keys=[k for k in news_keys if k in keys]
+    state['news_keys']=news_keys
+    path.write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    meta={'source':'https://www.hdnails.it/', 'updated_at':now,
+          'products':len(products), 'version':version, 'news_keys':news_keys}
+    patch_path=ROOT/'catalog_patch.js'
+    source=patch_path.read_text(encoding='utf-8')
+    line='const CATALOG_META='+json.dumps(meta, ensure_ascii=False, separators=(',',':'))+';'
+    if re.search(r'^const CATALOG_META=.*;$',source,flags=re.MULTILINE):
+        source=re.sub(r'^const CATALOG_META=.*;$',lambda _:line,source,flags=re.MULTILINE)
+    else:
+        source=source.replace("const CATALOG_PATCH_VERSION='"+str(version)+"';", "const CATALOG_PATCH_VERSION='"+str(version)+"';\n"+line)
+    patch_path.write_text(source,encoding='utf-8')
+    print(f'Prodotti: {len(products)}; aggiunti: {len(added)}; rimossi: {len(removed)}; prezzi modificati: {len(price_changes)}; versione: {version}')
 
 if __name__ == '__main__':
     main()

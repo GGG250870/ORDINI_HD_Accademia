@@ -1,4 +1,5 @@
-const CATALOG_PATCH_VERSION='65';
+const CATALOG_PATCH_VERSION='68';
+const CATALOG_META={"source":"https://www.hdnails.it/","updated_at":"2026-12-07T07:20:08.691030+00:00","products":924,"version":68,"news_keys":["3d-gel-no-stick-builder-n-1-white","3d-gel-no-stick-builder-n-2-clear","3d-gel-no-stick-builder-n-2-milk-white","3d-gel-no-stick-builder-n-4-nude","3d-jelly-clear-no-wipe","air-max-duo-aspiratore-professionale-a-doppia-turbina","alimentatore-originale-per-lampada-led-strong-hd-nails-24v-1-5a","alimentatore-per-fresa","aspiratore-professionale-teri-diamond","calamita-double-a-sfera","callus-remover-liquid","cartella-colori-nude-collection","double-dual-form-perfect-french-almond","double-dual-form-salon-square","dual-form-ballerina-ultra-slim","dual-form-french-square","dual-form-perfect-french-almond","dual-form-sandwich-pro-almond","dual-form-sandwich-pro-oval","extreme-white-perfect-french-builder-gel","gel-foil","gelac-rouge-noir-cartella-colori","glass-top-22-top-coat-semipermanente","hexa-lampada-uv-led-unghie","holiday-glam-cat-eye-1","holiday-glam-cat-eye-2","holiday-glam-cat-eye-3","holiday-glam-cat-eye-5","holiday-glam-cat-eye-6","kit-3d-gel","kit-aurora-boreale-carnival","kit-cashmere-touch","kit-cherry-red","kit-content-creator","kit-foil-28-set-pellicole-per-decorazione-unghie","kit-frozen-cat-eye","kit-gel-costrutturi-glitterati","kit-gel-foil","kit-gelac-aurora-boreale-collection","kit-gelac-carnival","kit-gelac-glitter-flash","kit-gelac-rouge-noir","kit-holiday-glam-cat-eye","kit-liner-painting-gel","kit-liquid-polygel-in-barattolo","kit-maxi-xmas","kit-no-file-perfect-dual-builder-gel","kit-nude-cat-eye","kit-pennelli-liner-pro","kit-polvere-specchio-chrome","kit-postazione-con-fresa-white-lampada-poggiamano-white","kit-postazione-premium","kit-sopravvivenza-onicotecnica","kit-wine-glass-cat-eye","lima-mezzaluna-righello-120-150","lima-mezzaluna-righello-150-150","lima-mezzaluna-righello-180-220","liner-painting-gel-black","liner-painting-gel-gold","liner-painting-gel-silver","liner-painting-gel-white","liquid-polygel-builder-1-in-barattolo","liquid-polygel-builder-1-in-barattolo-1","liquid-polygel-builder-1-in-barattolo-2","liquid-polygel-builder-1-in-barattolo-3","liquid-polygel-builder-1-in-barattolo-4","liquid-polygel-builder-1-in-barattolo-5","liquid-polygel-builder-1-in-barattolo-6","monomer-premium","no-file-perfect-dual-builder-gel-11","no-file-perfect-dual-builder-gel-3","no-file-perfect-dual-builder-gel-4","no-file-perfect-dual-builder-gel-5","no-file-perfect-dual-builder-gel-6","no-file-perfect-dual-builder-gel-7","no-file-perfect-dual-builder-gel-8","no-file-perfect-dual-builder-gel-9","painting-gel-rainbow-palette-12-colori-1","pedilamp-2-in-1-lampada-ricaricabile-per-pedicure-con-supporto","pennello-3d-brush-silicon","pennello-liner-1-pro","pennello-liner-2-pro","pennello-liner-3-pro","pennello-liner-4-pro","pennello-ombre-brush-needle-brush-8-mm","polvere-acrilica-trasparente","polvere-specchio-chrome-1","polvere-specchio-chrome-2","polvere-specchio-chrome-3","polvere-specchio-chrome-4","polvere-specchio-chrome-5","polvere-specchio-rosso-15","rhinestone-gel-colla-nails-swarovski","smalto-semipermanente-gelac-aurora-boreale-1","smalto-semipermanente-gelac-aurora-boreale-2","smalto-semipermanente-gelac-aurora-boreale-3","smalto-semipermanente-gelac-aurora-boreale-4","smalto-semipermanente-gelac-aurora-boreale-5","smalto-semipermanente-gelac-aurora-boreale-6","smalto-semipermanente-gelac-carnival-1","smalto-semipermanente-gelac-carnival-2","smalto-semipermanente-gelac-carnival-3","smalto-semipermanente-gelac-carnival-4","smalto-semipermanente-gelac-carnival-5","smalto-semipermanente-gelac-carnival-6","smalto-semipermanente-gelac-cashmere-touch-1","smalto-semipermanente-gelac-cashmere-touch-10","smalto-semipermanente-gelac-cashmere-touch-2","smalto-semipermanente-gelac-cashmere-touch-3","smalto-semipermanente-gelac-cashmere-touch-4","smalto-semipermanente-gelac-cashmere-touch-5","smalto-semipermanente-gelac-cashmere-touch-6","smalto-semipermanente-gelac-cashmere-touch-7","smalto-semipermanente-gelac-cashmere-touch-8","smalto-semipermanente-gelac-cashmere-touch-9","smalto-semipermanente-gelac-cherry-red-1","smalto-semipermanente-gelac-cherry-red-2","smalto-semipermanente-gelac-cherry-red-3","smalto-semipermanente-gelac-cherry-red-4","smalto-semipermanente-gelac-cherry-red-5","smalto-semipermanente-gelac-color-06-1","smalto-semipermanente-gelac-color-157","smalto-semipermanente-gelac-emerald-green","smalto-semipermanente-gelac-frozen-cat-eye-1","smalto-semipermanente-gelac-frozen-cat-eye-2","smalto-semipermanente-gelac-frozen-cat-eye-3","smalto-semipermanente-gelac-frozen-cat-eye-4","smalto-semipermanente-gelac-frozen-cat-eye-5","smalto-semipermanente-gelac-glitter-flash-1","smalto-semipermanente-gelac-glitter-flash-10","smalto-semipermanente-gelac-glitter-flash-11","smalto-semipermanente-gelac-glitter-flash-12","smalto-semipermanente-gelac-glitter-flash-13","smalto-semipermanente-gelac-glitter-flash-14","smalto-semipermanente-gelac-glitter-flash-2","smalto-semipermanente-gelac-glitter-flash-3","smalto-semipermanente-gelac-glitter-flash-4","smalto-semipermanente-gelac-glitter-flash-5","smalto-semipermanente-gelac-glitter-flash-6","smalto-semipermanente-gelac-glitter-flash-7","smalto-semipermanente-gelac-glitter-flash-8","smalto-semipermanente-gelac-glitter-flash-9","smalto-semipermanente-gelac-olografico-04","smalto-semipermanente-gelac-red-glitter-1","smalto-semipermanente-gelac-red-glitter-2","smalto-semipermanente-gelac-teddy-bear-1","smalto-semipermanente-gelac-teddy-bear-10","smalto-semipermanente-gelac-teddy-bear-11","smalto-semipermanente-gelac-teddy-bear-2","smalto-semipermanente-gelac-teddy-bear-3","smalto-semipermanente-gelac-teddy-bear-4","smalto-semipermanente-gelac-teddy-bear-5","smalto-semipermanente-gelac-teddy-bear-6","smalto-semipermanente-gelac-teddy-bear-7","smalto-semipermanente-gelac-teddy-bear-8","smalto-semipermanente-gelac-teddy-bear-9","smalto-semipermanente-nude-cat-eye-1","smalto-semipermanente-nude-cat-eye-4","smalto-semipermanente-nude-cat-eye-5","smalto-semipermanente-nude-cat-eye-6","smalto-semipermanente-nude-cat-eye-7","smalto-semipermanente-nude-cat-eye-8","spazzola-polvere-unghie-con-impugnatura-ad-anello","spazzola-polvere-unghie-con-manico-curvo","super-paint-rosso-2-gel-da-decorazione","supporto-cellulare-da-tavolo","supporto-per-fresa","tips-dimostrative-rettangolari","unicorn-reflective-top"]};
 function cpCsvRows(txt){let rows=[],row=[],cell='',q=false;for(let i=0;i<txt.length;i++){let ch=txt[i],nx=txt[i+1];if(ch==='"'&&q&&nx==='"'){cell+='"';i++;continue}if(ch==='"'){q=!q;continue}if(ch===','&&!q){row.push(cell);cell='';continue}if((ch==='\n'||ch==='\r')&&!q){if(ch==='\r'&&nx==='\n')i++;row.push(cell);if(row.some(v=>v!==''))rows.push(row);row=[];cell='';continue}cell+=ch}row.push(cell);if(row.some(v=>v!==''))rows.push(row);return rows}
 function cpCsvObjects(txt){let rows=cpCsvRows(txt),head=rows.shift()||[];return rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||''])))}
 function cpPriceNum(s){let m=String(s||'').replace(',','.').match(/[-+]?\d*\.?\d+/);return m?Number(m[0]):0}
@@ -56,28 +57,66 @@ function cpMergeExtras(prodotti){
   }
   return merged;
 }
+// Il JSON verificato è la fonte dei prezzi; il CSV serve per conservare gli ID storici.
+function cpLatestProducts(latest, previous){
+  if(!Array.isArray(latest)||latest.length<50)throw Error('Catalogo incompleto');
+  const oldByKey=new Map();
+  for(const item of previous){const key=cpKey(item);if(!oldByKey.has(key))oldByKey.set(key,[]);oldByKey.get(key).push(item)}
+  const newsKeys=new Set(cpOfficialCollection().map(([,link])=>cpKey({link})));
+  const seen=new Set();
+  return latest.map(item=>{
+    const link=item.url||item.link||'';
+    const key=cpKey({link});
+    const matches=oldByKey.get(key)||[];
+    const old=matches.length===1?matches[0]:matches.find(x=>x.nome.toLowerCase().trim()===item.nome.toLowerCase().trim());
+    const prezzo=Number(item.prezzo);
+    if(!item.nome||!/^https:\/\/(www\.)?hdnails\.it\//.test(link)||!Number.isFinite(prezzo)||prezzo<=0||seen.has(key))throw Error('Prodotto non valido o duplicato');
+    seen.add(key);
+    return {...item,id:old?.id||'HDN-WEB-'+key,sku:old?.sku||item.sku||item.id,
+      link,prezzo,prezzo_str:cpPriceLabel(prezzo),
+      disponibilita:old?.disponibilita==='Da configurare'&&item.disponibilita!=='Esaurito'?'Da configurare':item.disponibilita,
+      categoria:old?.categoria||cpCat(item.nome,item.descrizione),
+      novita:newsKeys.has(key)||old?.novita===true};
+  });
+}
 async function cpLoadCatalogFromCsv(){
-  let prodotti=[];
+  let previous=[];
   try{
     const response=await fetch('HDNails_Catalogo_Facebook_Commerce.csv?v='+CATALOG_PATCH_VERSION,{cache:'no-store'});
+    if(response.ok)previous=cpMergeExtras(cpCsvObjects(await response.text()).map(cpMapProduct).filter(x=>x.nome));
+  }catch(error){console.warn('Riferimenti catalogo non caricati',error)}
+  let cached=[];
+  try{cached=JSON.parse(localStorage.hd_products_v53||localStorage.hd_products_v52||'[]')}catch{}
+  // Il catalogo CSV prevale nella corrispondenza, per non cambiare gli ID già salvati.
+  const identities=new Map([...cached,...previous].map(x=>[x.id,x]));
+  let prodotti=[],fresh=false;
+  try{
+    const response=await fetch('prodotti.json?v='+CATALOG_PATCH_VERSION,{cache:'no-store'});
     if(!response.ok)throw Error('Catalogo HTTP '+response.status);
-    prodotti=cpCsvObjects(await response.text()).map(cpMapProduct).filter(x=>x.nome);
-    if(!prodotti.length)throw Error('Catalogo vuoto');
+    prodotti=cpLatestProducts(await response.json(),[...identities.values()]);
+    fresh=true;
   }catch(error){
-    console.warn('Catalogo CSV non caricato',error);
-    try{prodotti=JSON.parse(localStorage.hd_products_v53||localStorage.hd_products_v52||'[]')}catch{}
+    console.warn('Catalogo aggiornato non caricato: uso la copia disponibile',error);
+    prodotti=cached.length?cached:previous;
   }
   if(!prodotti.length){
     $('#status').textContent='Catalogo non disponibile. Controlla la connessione e ricarica.';
     return;
   }
-  S.p=cpMergeExtras(prodotti).map(x=>({...x,categoria:normCat(x.categoria)})).sort(sortProducts);
-  try{localStorage.hd_products_v53=JSON.stringify(S.p)}catch{}
-  const productsByKey=new Map(S.p.map(x=>[cpKey(x),x]));
-  const news=cpOfficialCollection().map(([,link])=>productsByKey.get(cpKey({link}))).filter(Boolean);
+  S.p=prodotti.map(x=>({...x,categoria:normCat(x.categoria)})).sort(sortProducts);
+  const meta=fresh?CATALOG_META:null;
+  const newsKeys=new Set(meta?.news_keys||[]);
+  for(const item of S.p)if(newsKeys.has(cpKey(item)))item.novita=true;
+  if(fresh)try{localStorage.hd_products_v53=JSON.stringify(S.p)}catch{}
+  const news=S.p.filter(isNews);
   cpRenderNews(news);
   ready();
-  document.dispatchEvent(new Event('hd-catalog-ready'));
+  const updated=document.getElementById('catalogUpdated');
+  if(updated){
+    updated.textContent=fresh?'Prezzi dal catalogo ufficiale':'Copia salvata · verifica la connessione';
+    if(fresh&&meta?.updated_at)updated.textContent='Catalogo aggiornato al '+new Date(meta.updated_at).toLocaleDateString('it-IT',{timeZone:'Europe/Rome'});
+  }
+  if(news.length)document.dispatchEvent(new Event('hd-catalog-ready'));
 }
 
 function cpVerifiedNovelties(){

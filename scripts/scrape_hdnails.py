@@ -27,6 +27,9 @@ def get(url,retries=3):
     for i in range(retries):
         try:
             r=S.get(url,timeout=TIMEOUT,allow_redirects=True); r.raise_for_status(); return r
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code in (404,410):raise
+            err=e; time.sleep(1.2*(i+1))
         except Exception as e:
             err=e; time.sleep(1.2*(i+1))
     raise err
@@ -36,7 +39,8 @@ def sitemap_urls(url,seen=None):
     if url in seen:return []
     seen.add(url); root=ET.fromstring(get(url).content)
     tag=root.tag.rsplit('}',1)[-1]
-    locs=[e.text.strip() for e in root.iter() if e.tag.rsplit('}',1)[-1]=='loc' and e.text]
+    # Solo loc della sitemap, non image:loc (fotografie binarie).
+    locs=[child.text.strip() for entry in root for child in entry if child.tag == root.tag.replace(tag, 'loc') and child.text]
     if tag=='sitemapindex':
         out=[]
         for loc in locs: out.extend(sitemap_urls(loc,seen))
@@ -67,7 +71,8 @@ def flatten(x):
     if isinstance(x,list):
         for y in x: yield from flatten(y)
     elif isinstance(x,dict):
-        if '@graph' in x: yield from flatten(x['@graph'])
+        for field in ('@graph', 'mainEntity'):
+            if field in x: yield from flatten(x[field])
         yield x
 
 def jsonld_product(soup):
@@ -93,7 +98,9 @@ def category(soup,name):
 def parse_product(url):
     if any(x in url.lower() for x in SKIP) or excluded_product(url):return None
     try:r=get(url)
-    except Exception:return None
+    except requests.HTTPError as error:
+        if error.response is not None and error.response.status_code in (404,410):return None
+        raise
     if 'text/html' not in r.headers.get('content-type',''):return None
     soup=BeautifulSoup(r.text,'lxml'); p=jsonld_product(soup)
     name=clean((p or {}).get('name')) or clean(txt(soup.select_one('h1'))) or meta(soup,'og:title')
@@ -103,7 +110,7 @@ def parse_product(url):
     if not isinstance(offers,dict):offers={}
     pr=price(offers.get('price') or offers.get('lowPrice'))
     if pr is None:
-        for sel in ("[itemprop='price']",'.special-price .price','.product-info-price .price','.price-wrapper .price','.price-box .price','.price'):
+        for sel in ("[itemprop='price']",'[data-price-type=finalPrice] .price','.special-price .price','.product-info-price .price','.price-wrapper .price','.price-box .price','.price'):
             e=soup.select_one(sel)
             if e:
                 pr=price(e.get('content') or txt(e))
@@ -113,11 +120,11 @@ def parse_product(url):
         for sel in ("[itemprop='sku']",'.product.attribute.sku .value','.sku .value','.product-sku'):
             e=soup.select_one(sel)
             if e:
-                sku=clean(e.get('content') or txt(e))
+                sku=re.sub(r'^Codice:\s*','',clean(e.get('content') or txt(e)),flags=re.I)
                 if sku:break
     signal=bool(p or sku or soup.select_one(".product-info-main,[itemtype*='Product'],form[data-product-sku]"))
-    if not signal or pr is None:return None
-    desc=clean((p or {}).get('description'))
+    if not signal or pr is None or pr <= 0:return None
+    desc=clean(BeautifulSoup(str((p or {}).get('description') or ''),'lxml').get_text(' ',strip=True))
     if not desc:
         for sel in ('.product.attribute.description .value','#description','.product-description','.product-info-main .description','.woocommerce-product-details__short-description'):
             e=soup.select_one(sel)
@@ -135,32 +142,53 @@ def parse_product(url):
     av={'InStock':'Disponibile','OutOfStock':'Esaurito','PreOrder':'Preordine','BackOrder':'Ordinabile'}.get(av,av)
     if not av:
         st=soup.select_one('.stock,.availability,[class*=stock]'); av=clean(txt(st)) if st else 'Disponibile'
+    if av!='Esaurito' and soup.select_one('input[name^=bundle_option], select[name^=bundle_option], select[name^=super_attribute], input[name^=super_attribute]'):
+        av='Da configurare'
     canon=soup.find('link',rel='canonical'); cu=canon.get('href') if canon and canon.get('href') else r.url
     old=soup.select_one('.old-price .price,.price-box .old-price .price'); listino=price(txt(old)) if old else None
     stable=sku or cu; pid=hashlib.sha1(stable.encode()).hexdigest()[:16]
     return {'id':pid,'sku':sku or pid,'nome':name,'categoria':cat,'prezzo':round(pr,2),'prezzo_str':money(pr),'prezzo_listino':round(listino,2) if listino is not None else None,'disponibilita':av,'immagine':img,'descrizione':desc,'specifiche':'','url':cu}
 
 def main():
-    urls=sorted({u for u in sitemap_urls(SITEMAP) if urlparse(u).netloc.endswith('hdnails.it')})
-    print('URL sitemap:',len(urls)); products=[]
+    candidates=set(sitemap_urls(SITEMAP))
+    # La sitemap può omettere novità: ricontrolla anche gli URL già noti all'app.
+    legacy='HDNails_Catalogo_Facebook_Commerce.csv'
+    if os.path.exists(legacy):
+        with open(legacy,encoding='utf-8-sig',newline='') as handle:
+            candidates.update(row.get('link','') for row in csv.DictReader(handle))
+    if os.path.exists(OUT_JSON):
+        with open(OUT_JSON,encoding='utf-8') as handle:
+            candidates.update(item.get('url') or item.get('link','') for item in json.load(handle))
+    if os.path.exists('catalog_patch.js'):
+        with open('catalog_patch.js',encoding='utf-8') as handle:
+            candidates.update(re.findall(r'https://www\.hdnails\.it/[^\s\'"<>]+',handle.read()))
+    urls=sorted({u for u in candidates if urlparse(u).hostname in ('hdnails.it','www.hdnails.it') and not urlparse(u).path.startswith('/media/')})
+    print('URL sitemap:',len(urls)); products=[]; failures=[]
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
         futs={ex.submit(parse_product,u):u for u in urls}
         for i,f in enumerate(as_completed(futs),1):
             try:
                 p=f.result()
                 if p:products.append(p)
-            except Exception as e:print('WARN',futs[f],e)
+            except Exception as e:
+                failures.append(futs[f]); print('WARN',futs[f],e)
             if i%100==0:print('Analizzati',i,'prodotti',len(products))
+    if failures:raise SystemExit(f'Estrazione incompleta: {len(failures)} URL non verificati, catalogo precedente conservato')
     dedup={}
     for p in products:
         k=(p.get('sku') or '').lower().strip() or p['url'].lower().strip()
         if k not in dedup or (not dedup[k].get('descrizione') and p.get('descrizione')):dedup[k]=p
     products=[p for p in dedup.values() if not excluded_product(p.get('url'),p.get('nome'),p.get('descrizione'),p.get('categoria'))]
     products.sort(key=lambda x:(x.get('categoria','').casefold(),x.get('nome','').casefold()))
+    # Non sostituire i file validi in caso di estrazione incompleta.
+    if len(products)<50:raise SystemExit('Catalogo troppo piccolo: scraping probabilmente incompleto')
+    if os.path.exists(OUT_JSON):
+        with open(OUT_JSON,encoding='utf-8') as previous_file: previous=json.load(previous_file)
+        if len(products)<len(previous)*0.85:raise SystemExit('Catalogo incompleto: diminuzione oltre il 15%, file precedenti conservati')
     with open(OUT_JSON,'w',encoding='utf-8') as f:json.dump(products,f,ensure_ascii=False,indent=2); f.write('\n')
     fields=['id','sku','nome','categoria','prezzo','prezzo_str','prezzo_listino','disponibilita','immagine','descrizione','specifiche','url']
     with open(OUT_CSV,'w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=fields,delimiter=';'); w.writeheader(); w.writerows(products)
+        w=csv.DictWriter(f,fieldnames=fields,delimiter=';',lineterminator='\n'); w.writeheader(); w.writerows(products)
     print('Scritti',len(products),'prodotti (epilazione laser esclusa)')
     if len(products)<50:raise SystemExit('Catalogo troppo piccolo: scraping probabilmente incompleto')
 
