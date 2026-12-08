@@ -57,3 +57,16 @@ html.modal-open body{position:fixed;top:var(--modal-scroll-top);left:0;right:0;o
 @media(max-width:640px){
   #newsPopup{max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))}
 }
+
+/* Refresh visuale dicembre 2026 */
+.hero{background:linear-gradient(135deg,#fff1f7,#f8e9f2);border:1px solid #efd4e3;border-radius:20px}
+.card{border:1px solid #eadfe6;border-radius:16px;box-shadow:0 3px 12px #54203b0a;overflow:hidden}
+.thumb{background:#fff}
+.price{color:#8e1759;font-weight:800;font-variant-numeric:tabular-nums}
+.foot .add{background:#941653;color:#fff;border-radius:12px}
+.chip{border-radius:24px}
+.chip.on{background:#941653;color:white}
+.quickGrid button{border-radius:14px}
+#newsPopup{border-radius:22px;box-shadow:0 20px 70px #30102545}
+#newsList .newsItem{border-radius:12px;padding:10px;border:1px solid #eadfe6}
+@media(max-width:640px){.foot button,.quickGrid button{min-height:44px}.name{overflow-wrap:anywhere}#newsList{max-height:55dvh}}
