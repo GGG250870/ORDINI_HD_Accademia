@@ -78,7 +78,6 @@
     "aspiratore-professionale-ad-incasso-teri-brilliant",
     "aspiratore-professionale-da-tavolo-ricaricabile",
     "aspiratore-professionale-teri-turbo-m",
-    "astuccio-attrezzi",
     "astuccio-porta-pennelli",
     "base-builder-clear",
     "base-disegno-matt",
@@ -230,6 +229,7 @@
     "kit-creamy-jelly-cover",
     "kit-diamond-gel-4-smalti-semipermanenti-glitter-cartella-colori-omaggio",
     "kit-dual-form-siliconi",
+    "kit-easy-cover-4-1-omaggio",
     "kit-fall-in-love-6-smalti-semipermanenti-cartella-colori-omaggio",
     "kit-foil-001-set-pellicole-per-decorazione-unghie",
     "kit-foil-20-set-pellicole-per-decorazione-unghie",
@@ -558,6 +558,10 @@
     "silky-mousse-coconut-clean-mani-cuticole",
     "silky-mousse-vitamina-c-clean-mani-cuticole",
     "silky-touch-4-1-omaggio",
+    "silky-touch-bianco-latte-spray-idratante",
+    "silky-touch-flower-spray-idratante",
+    "silky-touch-pera-vaniglia-spray-idratante",
+    "silky-touch-sweet-cream-spray-idratante",
     "smalto-semipermanente-cat-eye-12",
     "smalto-semipermanente-diamond-gel-1",
     "smalto-semipermanente-diamond-gel-13",
@@ -763,6 +767,7 @@
   ],
   "removed_keys": [
     "aspiratore-professionale-da-tavolo-new",
+    "astuccio-attrezzi",
     "calamita-cat-eye",
     "calamita-cat-eye-double",
     "candela-per-massaggio-spa-te-bianco",
@@ -900,11 +905,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-05T13:16:47.842075+00:00",
+  "last_checked": "2026-12-09T17:53:17.832991+00:00",
   "last_added": [],
   "last_removed": [
-    "jelly-soft-4-gel-costruttore"
+    "astuccio-attrezzi"
   ],
-  "last_version": 65,
+  "last_version": 66,
   "last_manual_restored": []
 }
