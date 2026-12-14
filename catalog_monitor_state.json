@@ -214,7 +214,6 @@
     "jelly-cover-7-bubble-gel-costruttore",
     "jelly-cover-8",
     "jelly-cover-9",
-    "jelly-glitter-pink-gel-costruttore",
     "jelly-soft-perfect-nude",
     "jelly-ultra-glass",
     "jelly-white-perfect-french-gel-costruttore",
@@ -788,6 +787,7 @@
     "glass-top-28-top-coat-semipermanente",
     "hd-polygel-6-acrigel-costruttore",
     "hd-polygel-8-acrigel-costruttore",
+    "jelly-glitter-pink-gel-costruttore",
     "jelly-soft-4-gel-costruttore",
     "kit-easy-cover-4-1-omaggio",
     "kit-gelac-colori-autumn-collection-set-di-12-smalti-semipermanente-2-omaggio",
@@ -903,15 +903,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-10T19:33:27.150168+00:00",
+  "last_checked": "2026-12-14T20:44:59.388842+00:00",
   "last_added": [],
   "last_removed": [
-    "gelac-burgundy-collection-2",
-    "glass-top-28-top-coat-semipermanente",
-    "lima-buffer-150-180",
-    "lima-sottile-legno-1pz",
-    "pennello-acrilico-n-3"
+    "jelly-glitter-pink-gel-costruttore"
   ],
-  "last_version": 67,
+  "last_version": 68,
   "last_manual_restored": []
 }
