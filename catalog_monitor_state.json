@@ -696,9 +696,6 @@
     "tips-cuore",
     "tips-in-gel-forma-ballerina-da-salone",
     "tips-in-gel-forma-ballerina-extreme",
-    "tips-in-gel-forma-mandorla-a-punta",
-    "tips-in-gel-forma-oval",
-    "tips-in-gel-forma-stiletto",
     "tips-in-scatola-clear",
     "tips-in-scatola-natural",
     "tips-orsetto",
@@ -870,6 +867,8 @@
     "tip-dimostrative-rotonde",
     "tips-in-gel-forma-ballerina-lunga",
     "tips-in-gel-forma-mandorla-a-punta",
+    "tips-in-gel-forma-oval",
+    "tips-in-gel-forma-stiletto",
     "top-coat-gelac-glitter-gloss-rose",
     "velvet-cat-eye-03"
   ],
@@ -903,11 +902,13 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-14T20:44:59.388842+00:00",
+  "last_checked": "2026-12-16T00:16:59.979848+00:00",
   "last_added": [],
   "last_removed": [
-    "jelly-glitter-pink-gel-costruttore"
+    "tips-in-gel-forma-mandorla-a-punta",
+    "tips-in-gel-forma-oval",
+    "tips-in-gel-forma-stiletto"
   ],
-  "last_version": 68,
+  "last_version": 69,
   "last_manual_restored": []
 }
