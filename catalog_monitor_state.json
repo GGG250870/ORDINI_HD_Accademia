@@ -123,7 +123,6 @@
     "dual-form-4-forme-siliconi",
     "dual-form-ballerina-slim",
     "dual-form-butterfly",
-    "dual-form-forme-miste",
     "dual-form-french-medium-square",
     "dual-form-french-russian-almond",
     "dual-form-muretto",
@@ -696,6 +695,7 @@
     "tips-cuore",
     "tips-in-gel-forma-ballerina-da-salone",
     "tips-in-gel-forma-ballerina-extreme",
+    "tips-in-gel-forma-stiletto",
     "tips-in-scatola-clear",
     "tips-in-scatola-natural",
     "tips-orsetto",
@@ -766,6 +766,7 @@
     "cover-up-base-builder",
     "dual-form-12-forme",
     "dual-form-12-forme-pro",
+    "dual-form-forme-miste",
     "dual-form-stiletto",
     "easy-cover-22-gel-costruttore",
     "easy-cover-24-gel-costruttore-autolivellante-limited-edition",
@@ -902,13 +903,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-16T00:16:59.979848+00:00",
+  "last_checked": "2026-12-19T10:02:51.800351+00:00",
   "last_added": [],
   "last_removed": [
-    "tips-in-gel-forma-mandorla-a-punta",
-    "tips-in-gel-forma-oval",
-    "tips-in-gel-forma-stiletto"
+    "dual-form-forme-miste"
   ],
-  "last_version": 69,
+  "last_version": 70,
   "last_manual_restored": []
 }
