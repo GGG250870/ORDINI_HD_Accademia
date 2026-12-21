@@ -1614,9 +1614,9 @@
     "sku": "Codice: crystal-gloss-hema-free",
     "nome": "Crystal Gloss Hema Free - Top Coat Semipermanente",
     "categoria": "Altri prodotti",
-    "prezzo": 18.9,
-    "prezzo_str": "18,90 €",
-    "prezzo_listino": null,
+    "prezzo": 13.23,
+    "prezzo_str": "13,23 €",
+    "prezzo_listino": 18.9,
     "disponibilita": "Disponibile Aggiungi alla lista desideri",
     "immagine": "https://www.hdnails.it/media/catalog/product/cache/37a89782ee5d75b828ffe183f5318d59/c/r/crystal_1.jpg",
     "descrizione": "plus minus Descrizione del prodotto chevron-down Crystal Gloss HEMA & TPO FREE Scopri Crystal Gloss , il lucido finale super cristallino che esalta ogni colore con un effetto vetro impeccabile. La sua formula professionale garantisce una brillantezza estrema , zero ingiallimento e una resistenza eccezionale a urti, graffi e agenti esterni. 💎 Effetto specchio luminosissimo 🛡️ Protezione a lunga durata ✨ Non altera i colori sottostanti 🌿 Senza HEMA e TPO – ideale anche per clienti sensibili Autolivellante, senza dispersione , si applica con facilità e sigilla perfettamente gel, semipermanenti e nail art. Polimerizza in 60 secondi in lampada LED. 👉 Il tocco finale perfetto per una manicure professionale, brillante e resistente nel tempo.",
@@ -7490,20 +7490,6 @@
     "url": "https://www.hdnails.it/russian-mandorla-gel-tips"
   },
   {
-    "id": "63176f4968598f42",
-    "sku": "Codice: set-lime-adesive-120",
-    "nome": "Set Lime adesive 120",
-    "categoria": "Altri prodotti",
-    "prezzo": 19.9,
-    "prezzo_str": "19,90 €",
-    "prezzo_listino": 25.0,
-    "disponibilita": "Disponibile Aggiungi alla lista desideri",
-    "immagine": "https://www.hdnails.it/media/catalog/product/cache/37a89782ee5d75b828ffe183f5318d59/w/o/woo_img_696094d718041.png",
-    "descrizione": "plus minus Descrizione del prodotto chevron-down Lime adesive 120 (senza supporto) Lime adesive 120 (senza supporto) - KIT LimE monouso grana 120. 50 PZ Grazie alla colla di ottima qualità si attacca perfettamente al supporto, diventando una perfetta lima. Ottima per ricostruzione unghie o pedicure. Lunga durata",
-    "specifiche": "",
-    "url": "https://www.hdnails.it/set-lime-adesive-120"
-  },
-  {
     "id": "0d7a62ecbb6c1203",
     "sku": "Codice: set-lime-adesive-120-2",
     "nome": "Set Lime adesive 120",
@@ -7516,6 +7502,20 @@
     "descrizione": "plus minus Descrizione del prodotto chevron-down Set Lime adesive 120",
     "specifiche": "",
     "url": "https://www.hdnails.it/set-lime-adesive-120-2"
+  },
+  {
+    "id": "63176f4968598f42",
+    "sku": "Codice: set-lime-adesive-120",
+    "nome": "Set Lime adesive 120",
+    "categoria": "Altri prodotti",
+    "prezzo": 19.9,
+    "prezzo_str": "19,90 €",
+    "prezzo_listino": 25.0,
+    "disponibilita": "Disponibile Aggiungi alla lista desideri",
+    "immagine": "https://www.hdnails.it/media/catalog/product/cache/37a89782ee5d75b828ffe183f5318d59/w/o/woo_img_696094d718041.png",
+    "descrizione": "plus minus Descrizione del prodotto chevron-down Lime adesive 120 (senza supporto) Lime adesive 120 (senza supporto) - KIT LimE monouso grana 120. 50 PZ Grazie alla colla di ottima qualità si attacca perfettamente al supporto, diventando una perfetta lima. Ottima per ricostruzione unghie o pedicure. Lunga durata",
+    "specifiche": "",
+    "url": "https://www.hdnails.it/set-lime-adesive-120"
   },
   {
     "id": "4946c07db2399928",
