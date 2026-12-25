@@ -246,7 +246,6 @@
     "kit-gelac-colori-nude-collection-set-di-6-smalti-semipermanente-1-omaggio",
     "kit-gelac-fluo-17-smalti-semipermanente-cartella-in-omaggio",
     "kit-lampada-poggiamano",
-    "kit-liquid-polygel-flake",
     "kit-liquid-polygel-reflective",
     "kit-monofase-flexy-41",
     "kit-neon-builder-gel",
@@ -793,6 +792,7 @@
     "kit-gelac-componibile-12pz",
     "kit-gelac-componibile-16pz",
     "kit-gelac-misto",
+    "kit-liquid-polygel-flake",
     "kit-promo-cat-eye",
     "kit-spider-gel-set-di-5-gel-per-decorazioni",
     "kit-unicorn-10pz",
@@ -903,11 +903,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-19T10:02:51.800351+00:00",
+  "last_checked": "2026-12-25T11:31:29.299230+00:00",
   "last_added": [],
   "last_removed": [
-    "dual-form-forme-miste"
+    "kit-liquid-polygel-flake"
   ],
-  "last_version": 70,
+  "last_version": 71,
   "last_manual_restored": []
 }
