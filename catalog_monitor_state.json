@@ -217,7 +217,6 @@
     "jelly-ultra-glass",
     "jelly-white-perfect-french-gel-costruttore",
     "kit-acrigel-misto",
-    "kit-acrigel-soft-premium-glitter-flake",
     "kit-base-extra-set-di-3-basi-colorate",
     "kit-base-extra-set-di-6-basi-colorate-a-scelta",
     "kit-colori-aurora-collection-set-di-6-smalti-semipermanente",
@@ -254,7 +253,6 @@
     "kit-piedi-perfetti",
     "kit-promo-cat-eye-8-smalti-semipermanenti",
     "kit-promo-ombre-nail",
-    "kit-promo-soft-acrigel",
     "kit-punte-fresa-componibile",
     "kit-russian-builder-souffle",
     "kit-semipermanente-rinforzato",
@@ -501,7 +499,6 @@
     "punta-flame-fascia-verde",
     "punta-fresa-mandrino",
     "punta-goccia-blu",
-    "punta-goccia-diamantata",
     "punta-goccia-mini",
     "punta-mandrino-piccolo",
     "punta-mini-flame-fascia-blu",
@@ -786,6 +783,7 @@
     "hd-polygel-8-acrigel-costruttore",
     "jelly-glitter-pink-gel-costruttore",
     "jelly-soft-4-gel-costruttore",
+    "kit-acrigel-soft-premium-glitter-flake",
     "kit-easy-cover-4-1-omaggio",
     "kit-gelac-colori-autumn-collection-set-di-12-smalti-semipermanente-2-omaggio",
     "kit-gelac-componibile-10pz",
@@ -794,6 +792,7 @@
     "kit-gelac-misto",
     "kit-liquid-polygel-flake",
     "kit-promo-cat-eye",
+    "kit-promo-soft-acrigel",
     "kit-spider-gel-set-di-5-gel-per-decorazioni",
     "kit-unicorn-10pz",
     "kit-unicorn-8pz",
@@ -817,6 +816,7 @@
     "punta-fiamma-big-blu",
     "punta-flame-fascia-blu",
     "punta-goccia-blu",
+    "punta-goccia-diamantata",
     "punta-raptor-blu-double-verso",
     "punta-sottoscalino-fascia-blu",
     "red-cat-eye-03",
@@ -903,11 +903,13 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-25T11:31:29.299230+00:00",
+  "last_checked": "2026-12-29T12:21:26.795578+00:00",
   "last_added": [],
   "last_removed": [
-    "kit-liquid-polygel-flake"
+    "kit-acrigel-soft-premium-glitter-flake",
+    "kit-promo-soft-acrigel",
+    "punta-goccia-diamantata"
   ],
-  "last_version": 71,
+  "last_version": 72,
   "last_manual_restored": []
 }
