@@ -392,7 +392,6 @@
     "pennello-double-oval-plus-french-brush",
     "pennello-double-oval-short-french-gel-brush",
     "pennello-double-zostovo",
-    "pennello-french-gel",
     "pennello-gel-brush-3d-brush",
     "pennello-needle-brush-7-mm",
     "pennello-ombre-brush-1",
@@ -801,6 +800,7 @@
     "liquid-polygel-super-lac-5-gel-costruttore-in-bottiglia",
     "luce-led-pieghevole-con-supporto-per-cellulare",
     "olio-cuticole-glitter-sweet-gummy",
+    "pennello-french-gel",
     "pennello-liner-1",
     "pennello-liner-3",
     "piastra-stamping-hdnailsr-17",
@@ -903,13 +903,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-29T12:21:26.795578+00:00",
+  "last_checked": "2026-12-30T11:48:28.493886+00:00",
   "last_added": [],
   "last_removed": [
-    "kit-acrigel-soft-premium-glitter-flake",
-    "kit-promo-soft-acrigel",
-    "punta-goccia-diamantata"
+    "pennello-french-gel"
   ],
-  "last_version": 72,
+  "last_version": 73,
   "last_manual_restored": []
 }
