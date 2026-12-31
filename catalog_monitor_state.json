@@ -173,6 +173,7 @@
     "gel-polish-remover",
     "gelac-burgundy-collection-1",
     "gelac-burgundy-collection-3",
+    "gelac-burgundy-collection-4",
     "gelac-burgundy-collection-6",
     "gelac-burgundy-collection-7",
     "gelac-butter-me-up-collection-1",
@@ -341,7 +342,6 @@
     "olio-secco-per-cuticole-uva-20ml",
     "ombre-nail-gel-10",
     "ombre-nail-gel-11",
-    "ombre-nail-gel-12",
     "ombre-nail-gel-13",
     "ombre-nail-gel-14",
     "ombre-nail-gel-15",
@@ -800,6 +800,7 @@
     "liquid-polygel-super-lac-5-gel-costruttore-in-bottiglia",
     "luce-led-pieghevole-con-supporto-per-cellulare",
     "olio-cuticole-glitter-sweet-gummy",
+    "ombre-nail-gel-12",
     "pennello-french-gel",
     "pennello-liner-1",
     "pennello-liner-3",
@@ -903,11 +904,11 @@
       "brand": "HDNails"
     }
   ],
-  "last_checked": "2026-12-30T11:48:28.493886+00:00",
+  "last_checked": "2026-12-31T12:11:38.807670+00:00",
   "last_added": [],
   "last_removed": [
-    "pennello-french-gel"
+    "ombre-nail-gel-12"
   ],
-  "last_version": 73,
+  "last_version": 74,
   "last_manual_restored": []
 }
